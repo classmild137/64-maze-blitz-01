@@ -125,7 +125,10 @@ def solve(data):
     for _ in range(t):
         R, C = map(int, lines[idx].split())
         idx += 1
-        rows = lines[idx:idx + R]
+        rows = [r.rstrip(b"\r") for r in lines[idx:idx + R]]
+        # A CRLF batch would otherwise crash the binary parse below:
+        # '\r' is not a binary digit, and it would also shift the
+        # row stride the S/E positions are computed against.
         idx += R
         blob = b"\n".join(rows)
         open_g = int(blob.translate(_TAB)[::-1], 2)
